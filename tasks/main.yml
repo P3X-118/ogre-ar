@@ -8,9 +8,9 @@
   when: onion_service_tor_enabled | bool
   tags:
     - setup-all
-    - setup-filebrowser-quantum
+    - setup-onion-service-tor
     - install-all
-    - install-filebrowser-quantum
+    - install-onion-service-tor
   block:
     - name: Validate FileBrowser Quantum configuration
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_config.yml"
@@ -21,7 +21,7 @@
   when: not onion_service_tor_enabled | bool
   tags:
     - setup-all
-    - setup-filebrowser-quantum
+    - setup-onion-service-tor
   block:
     - name: Uninstall FileBrowser Quantum
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall.yml"

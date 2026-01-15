@@ -54,5 +54,5 @@
     - name: Fail if onion_service_tor_container_labels_traefik_path_prefix ends with a slash
       ansible.builtin.fail:
         msg: >-
-          onion_service_tor_container_labels_traefik_path_prefix (`{{ onion_service_tor_container_labels_traefik_path_prefix }}`) must either be `/` or not end with a slash (e.g. `/filebrowser-quantum`).
+          onion_service_tor_container_labels_traefik_path_prefix (`{{ onion_service_tor_container_labels_traefik_path_prefix }}`) must either be `/` or not end with a slash (e.g. `/onion-service-tor`).
       when: "onion_service_tor_container_labels_traefik_path_prefix != '/' and onion_service_tor_container_labels_traefik_path_prefix[-1] == '/'"

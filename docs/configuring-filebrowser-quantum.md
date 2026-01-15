@@ -146,4 +146,4 @@ Note that logging in with the password is disabled if the method is set to `OIDC
 
 ### Check the service's logs
 
-You can find the logs in [systemd-journald](https://www.freedesktop.org/software/systemd/man/systemd-journald.service.html) by logging in to the server with SSH and running `journalctl -fu filebrowser-quantum` (or how you/your playbook named the service, e.g. `mash-filebrowser-quantum`).
+You can find the logs in [systemd-journald](https://www.freedesktop.org/software/systemd/man/systemd-journald.service.html) by logging in to the server with SSH and running `journalctl -fu onion-service-tor` (or how you/your playbook named the service, e.g. `mash-onion-service-tor`).

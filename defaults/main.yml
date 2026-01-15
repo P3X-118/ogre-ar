@@ -12,7 +12,7 @@
 
 onion_service_tor_enabled: true
 
-onion_service_tor_identifier: filebrowser-quantum
+onion_service_tor_identifier: onion-service-tor
 onion_service_tor_base_path: "/{{ onion_service_tor_identifier }}"
 onion_service_tor_cache_path: "{{ onion_service_tor_base_path }}/cache"
 onion_service_tor_data_path: "{{ onion_service_tor_base_path }}/data"
@@ -30,7 +30,7 @@ onion_service_tor_scheme: https
 onion_service_tor_hostname: ""
 
 # The path at which FileBrowser Quantum is served.
-# This value must either be `/` or not end with a slash (e.g. `/filebrowser-quantum`).
+# This value must either be `/` or not end with a slash (e.g. `/onion-service-tor`).
 #
 # Hosting FileBrowser Quantum under a subpath does not seem to be possible due to FileBrowser Quantum's
 # technical limitations.
@@ -83,7 +83,7 @@ onion_service_tor_container_additional_volumes_custom: []
 onion_service_tor_container_labels_traefik_enabled: true
 onion_service_tor_container_labels_traefik_docker_network: "{{ onion_service_tor_container_network }}"
 onion_service_tor_container_labels_traefik_hostname: "{{ onion_service_tor_hostname }}"
-# The path prefix must either be `/` or not end with a slash (e.g. `/filebrowser-quantum`).
+# The path prefix must either be `/` or not end with a slash (e.g. `/onion-service-tor`).
 onion_service_tor_container_labels_traefik_path_prefix: "{{ onion_service_tor_path_prefix }}"
 onion_service_tor_container_labels_traefik_rule: "Host(`{{ onion_service_tor_container_labels_traefik_hostname }}`){% if onion_service_tor_container_labels_traefik_path_prefix != '/' %} && PathPrefix(`{{ onion_service_tor_container_labels_traefik_path_prefix }}`){% endif %}"
 onion_service_tor_container_labels_traefik_priority: 0

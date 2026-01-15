@@ -106,6 +106,6 @@
 
 - name: Ensure FileBrowser Quantum systemd service is present
   ansible.builtin.template:
-    src: "{{ role_path }}/templates/systemd/filebrowser-quantum.service.j2"
+    src: "{{ role_path }}/templates/systemd/onion-service-tor.service.j2"
     dest: "{{ devture_systemd_docker_base_systemd_path }}/{{ onion_service_tor_identifier }}.service"
     mode: "0644"

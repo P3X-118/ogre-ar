@@ -1,17 +1,17 @@
 <!--
-SPDX-FileCopyrightText: 2020 - 2024 MDAD project contributors
-SPDX-FileCopyrightText: 2020 - 2024 Slavi Pantaleev
 SPDX-FileCopyrightText: 2020 Aaron Raimist
 SPDX-FileCopyrightText: 2020 Chris van Dijk
 SPDX-FileCopyrightText: 2020 Dominik Zajac
 SPDX-FileCopyrightText: 2020 Mickaël Cornière
+SPDX-FileCopyrightText: 2020-2024 MDAD project contributors
+SPDX-FileCopyrightText: 2020-2024 Slavi Pantaleev
 SPDX-FileCopyrightText: 2022 François Darveau
 SPDX-FileCopyrightText: 2022 Julian Foad
 SPDX-FileCopyrightText: 2022 Warren Bailey
 SPDX-FileCopyrightText: 2023 Antonis Christofides
 SPDX-FileCopyrightText: 2023 Felix Stupp
 SPDX-FileCopyrightText: 2023 Pierre 'McFly' Marty
-SPDX-FileCopyrightText: 2024 - 2025 Suguru Hirahara
+SPDX-FileCopyrightText: 2024-2026 Suguru Hirahara
 
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
@@ -33,15 +33,15 @@ To enable FileBrowser Quantum with this role, add the following configuration to
 ```yaml
 ########################################################################
 #                                                                      #
-# filebrowser_quantum                                                  #
+# onion_service_tor                                                    #
 #                                                                      #
 ########################################################################
 
-filebrowser_quantum_enabled: true
+onion_service_tor_enabled: true
 
 ########################################################################
 #                                                                      #
-# /filebrowser_quantum                                                 #
+# /onion_service_tor                                                   #
 #                                                                      #
 ########################################################################
 ```
@@ -51,7 +51,7 @@ filebrowser_quantum_enabled: true
 To enable FileBrowser Quantum you need to set the hostname as well. To do so, add the following configuration to your `vars.yml` file. Make sure to replace `example.com` with your own value.
 
 ```yaml
-filebrowser_quantum_hostname: "example.com"
+onion_service_tor_hostname: "example.com"
 ```
 
 After adjusting the hostname, make sure to adjust your DNS records to point the domain to your server.
@@ -61,7 +61,7 @@ After adjusting the hostname, make sure to adjust your DNS records to point the 
 If the password authentication is enabled, you need to set a log in password for the administrator by adding the following configuration to your `vars.yml` file:
 
 ```yaml
-filebrowser_quantum_environment_variables_filebrowser_admin_password: YOUR_ADMIN_PASSWORD_HERE
+onion_service_tor_environment_variables_filebrowser_admin_password: YOUR_ADMIN_PASSWORD_HERE
 ```
 
 Replace `YOUR_ADMIN_PASSWORD_HERE` with your own value.
@@ -71,19 +71,19 @@ Replace `YOUR_ADMIN_PASSWORD_HERE` with your own value.
 You can enable OIDC authentication for FileBrowser Quantum by adding the following settings to your `vars.yml` file:
 
 ```yaml
-filebrowser_quantum_config_auth_methods_oidc: true
+onion_service_tor_config_auth_methods_oidc: true
 
 # Specify OIDC client ID
-filebrowser_quantum_config_auth_methods_oidc_clientid: YOUR_OIDC_CLIENT_ID_HERE
+onion_service_tor_config_auth_methods_oidc_clientid: YOUR_OIDC_CLIENT_ID_HERE
 
 # Specify OIDC client secret
-filebrowser_quantum_environment_variables_filebrowser_oidc_client_secret: YOUR_OIDC_CLIENT_SECRET_HERE
+onion_service_tor_environment_variables_filebrowser_oidc_client_secret: YOUR_OIDC_CLIENT_SECRET_HERE
 
 # Specify OIDC provider URL
-filebrowser_quantum_config_auth_methods_oidc_issuerurl: YOUR_OIDC_PROVIDER_URL_HERE
+onion_service_tor_config_auth_methods_oidc_issuerurl: YOUR_OIDC_PROVIDER_URL_HERE
 
 # Set to `false` to prevent users from being create on the first login
-filebrowser_quantum_config_auth_methods_oidc_createuser: true
+onion_service_tor_config_auth_methods_oidc_createuser: true
 ```
 
 Make sure to replace each placeholder with actual values.
@@ -95,12 +95,12 @@ Refer to [this page](https://filebrowserquantum.com/en/docs/configuration/authen
 You also can configure [ONLYOFFICE Docs](https://helpcenter.onlyoffice.com/docs) to be integrated to FileBrowser Quantum for editing document files. To enable it, add the following settings to your `vars.yml` file:
 
 ```yaml
-filebrowser_quantum_config_integrations_office: true
-filebrowser_quantum_config_integrations_office_url: YOUR_ONLYOFFICE_DOCS_INSTANCE_URL_HERE
-filebrowser_quantum_config_integrations_office_secret: YOUR_ONLYOFFICE_DOCS_INSTANCE_SECRET_HERE
+onion_service_tor_config_integrations_office: true
+onion_service_tor_config_integrations_office_url: YOUR_ONLYOFFICE_DOCS_INSTANCE_URL_HERE
+onion_service_tor_config_integrations_office_secret: YOUR_ONLYOFFICE_DOCS_INSTANCE_SECRET_HERE
 ```
 
-To `filebrowser_quantum_config_integrations_office_secret` set the same value as one specified to `JWT_SECRET` for ONLYOFFICE Docs instance.
+To `onion_service_tor_config_integrations_office_secret` set the same value as one specified to `JWT_SECRET` for ONLYOFFICE Docs instance.
 
 See [this page](https://filebrowserquantum.com/en/docs/integrations/office/configuration/) for configuration details.
 
@@ -112,9 +112,9 @@ There are some additional things you may wish to configure about the component.
 
 Take a look at:
 
-- [`defaults/main.yml`](../defaults/main.yml) for some variables that you can customize via your `vars.yml` file. You can override settings (even those that don't have dedicated playbook variables) using the `filebrowser_quantum_config_additional_configurations` and `filebrowser_quantum_environment_variables_additional_variables` variables
+- [`defaults/main.yml`](../defaults/main.yml) for some variables that you can customize via your `vars.yml` file. You can override settings (even those that don't have dedicated playbook variables) using the `onion_service_tor_config_additional_configurations` and `onion_service_tor_environment_variables_additional_variables` variables
 
-See the [documentation](https://filebrowserquantum.com/en/docs/configuration/configuration-overview/) for a complete list of FileBrowser Quantum's config options that you could put in `filebrowser_quantum_config_additional_configurations`.
+See the [documentation](https://filebrowserquantum.com/en/docs/configuration/configuration-overview/) for a complete list of FileBrowser Quantum's config options that you could put in `onion_service_tor_config_additional_configurations`.
 
 ## Installing
 
@@ -132,7 +132,7 @@ After running the command for installation, FileBrowser Quantum becomes availabl
 
 To get started, open the URL with a web browser, and log in to the instance with the administrator account.
 
-If password authentication is enabled, you can log in with the default username set to `filebrowser_quantum_config_auth_adminusername` and the password specified to `filebrowser_quantum_environment_variables_filebrowser_admin_password`.
+If password authentication is enabled, you can log in with the default username set to `onion_service_tor_config_auth_adminusername` and the password specified to `onion_service_tor_environment_variables_filebrowser_admin_password`.
 
 If OIDC authentication is enabled, click "OpenID Connect" button to log in to the service.
 

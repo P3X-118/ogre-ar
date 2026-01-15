@@ -2,7 +2,7 @@
 galaxy_info:
   author: Suguru Hirahara
   company: progressiv
-  role_name: filebrowser_quantum
+  role_name: onion_service_tor
   namespace: progressiv
   description: FileBrowser Quantum
   platforms:

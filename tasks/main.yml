@@ -1,11 +1,11 @@
 # SPDX-FileCopyrightText: 2023 Slavi Pantaleev
-# SPDX-FileCopyrightText: 2025 Suguru Hirahara
+# SPDX-FileCopyrightText: 2025, 2026 Suguru Hirahara
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
 - name: Perform FileBrowser Quantum installation tasks
-  when: filebrowser_quantum_enabled | bool
+  when: onion_service_tor_enabled | bool
   tags:
     - setup-all
     - setup-filebrowser-quantum
@@ -18,7 +18,7 @@
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/install.yml"
 
 - name: Perform FileBrowser Quantum uninstallation tasks
-  when: not filebrowser_quantum_enabled | bool
+  when: not onion_service_tor_enabled | bool
   tags:
     - setup-all
     - setup-filebrowser-quantum

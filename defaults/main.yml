@@ -23,7 +23,7 @@ onion_service_tor_uid: "0"
 onion_service_tor_gid: "0"
 
 # The scheme used for serving Onion Service with C Tor.
-onion_service_tor_scheme: https
+onion_service_tor_scheme: http
 
 # The hostname at which Onion Service with C Tor is served.
 onion_service_tor_hostname: ""
@@ -82,12 +82,11 @@ onion_service_tor_container_additional_volumes_custom: []
 # To inject your own other container labels, see `onion_service_tor_container_labels_additional_labels_custom`.
 onion_service_tor_container_labels_traefik_enabled: true
 onion_service_tor_container_labels_traefik_docker_network: "{{ onion_service_tor_container_network }}"
-onion_service_tor_container_labels_traefik_hostname: "{{ onion_service_tor_hostname }}"
 # The path prefix must either be `/` or not end with a slash (e.g. `/onion-service-tor`).
 onion_service_tor_container_labels_traefik_path_prefix: "{{ onion_service_tor_path_prefix }}"
-onion_service_tor_container_labels_traefik_rule: "Host(`{{ onion_service_tor_container_labels_traefik_hostname }}`){% if onion_service_tor_container_labels_traefik_path_prefix != '/' %} && PathPrefix(`{{ onion_service_tor_container_labels_traefik_path_prefix }}`){% endif %}"
+onion_service_tor_container_labels_traefik_rule: "Host(`*`){% if onion_service_tor_container_labels_traefik_path_prefix != '/' %} && PathPrefix(`{{ onion_service_tor_container_labels_traefik_path_prefix }}`){% endif %}"
 onion_service_tor_container_labels_traefik_priority: 0
-onion_service_tor_container_labels_traefik_entrypoints: web-secure
+onion_service_tor_container_labels_traefik_entrypoints: web
 onion_service_tor_container_labels_traefik_tls: "{{ onion_service_tor_container_labels_traefik_entrypoints != 'web' }}"
 onion_service_tor_container_labels_traefik_tls_certResolver: default  # noqa var-naming
 

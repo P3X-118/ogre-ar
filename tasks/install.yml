@@ -13,9 +13,8 @@
     group: "{{ onion_service_tor_gid }}"
   with_items:
     - "{{ onion_service_tor_base_path }}"
-    - "{{ onion_service_tor_cache_path }}"
+    - "{{ onion_service_tor_config_path }}"
     - "{{ onion_service_tor_data_path }}"
-    - "{{ onion_service_tor_files_path }}"
 
 - name: Ensure Onion Service with C Tor support files installed
   ansible.builtin.template:

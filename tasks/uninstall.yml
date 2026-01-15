@@ -37,23 +37,18 @@
         path: "{{ onion_service_tor_container_image_self_build_src_files_path }}"
         state: absent
 
-    - name: Ensure Onion Service with C Tor local cache path does not exist
-      ansible.builtin.file:
-        path: "{{ onion_service_tor_cache_path }}"
-        state: absent
+    - name: Ensure Onion Service with C Tor local config path does not exist if empty
+      ansible.builtin.command:
+        cmd: "rmdir {{ onion_service_tor_config_path }}"
+      register: onion_service_tor_config_path_deletion_result
+      changed_when: onion_service_tor_config_path_deletion_result.rc == 0
+      failed_when: false
 
     - name: Ensure Onion Service with C Tor local data path does not exist if empty
       ansible.builtin.command:
         cmd: "rmdir {{ onion_service_tor_data_path }}"
       register: onion_service_tor_data_path_deletion_result
       changed_when: onion_service_tor_data_path_deletion_result.rc == 0
-      failed_when: false
-
-    - name: Ensure Onion Service with C Tor local files path does not exist if empty
-      ansible.builtin.command:
-        cmd: "rmdir {{ onion_service_tor_files_path }}"
-      register: onion_service_tor_files_path_deletion_result
-      changed_when: onion_service_tor_files_path_deletion_result.rc == 0
       failed_when: false
 
     - name: Ensure Onion Service with C Tor base path does not exist if empty
@@ -78,6 +73,24 @@
       register: network_deletion_result
       changed_when: onion_service_tor_container_network in network_deletion_result.stdout
 
+- name: Check existence of Onion Service with C Tor local config path
+  ansible.builtin.stat:
+    path: "{{ onion_service_tor_config_path }}"
+  register: onion_service_tor_config_path_stat
+
+# We just want to notify the user. Deleting data is too destructive.
+- name: Notify if Onion Service with C Tor local config remains
+  when: onion_service_tor_config_path_stat.stat.exists | bool
+  ansible.builtin.set_fact:
+    devture_playbook_runtime_messages_list: |
+      {{
+        devture_playbook_runtime_messages_list | default([])
+        +
+        [
+          "Note: As the local Onion Service with C Tor instance has been removed, some old config remains in `" + onion_service_tor_config_path + "`. Feel free to delete it."
+        ]
+      }}
+
 - name: Check existence of Onion Service with C Tor local data path
   ansible.builtin.stat:
     path: "{{ onion_service_tor_data_path }}"
@@ -92,24 +105,6 @@
         devture_playbook_runtime_messages_list | default([])
         +
         [
-          "Note: As the local Onion Service with C Tor instance has been removed, some old data remains in `" + onion_service_tor_data_path + "`. Feel free to delete it."
-        ]
-      }}
-
-- name: Check existence of Onion Service with C Tor local files path
-  ansible.builtin.stat:
-    path: "{{ onion_service_tor_files_path }}"
-  register: onion_service_tor_files_path_stat
-
-# We just want to notify the user. Deleting data is too destructive.
-- name: Notify if Onion Service with C Tor local files remain
-  when: onion_service_tor_files_path_stat.stat.exists | bool
-  ansible.builtin.set_fact:
-    devture_playbook_runtime_messages_list: |
-      {{
-        devture_playbook_runtime_messages_list | default([])
-        +
-        [
-          "Note: As the local Onion Service with C Tor instance has been removed, some old files remain in `" + onion_service_tor_files_path + "`. Feel free to delete it."
+          "Note: As the local Onion Service with C Tor instance has been removed, some old data remain in `" + onion_service_tor_data_path + "`. Feel free to delete it."
         ]
       }}

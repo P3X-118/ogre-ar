@@ -14,9 +14,8 @@ onion_service_tor_enabled: true
 
 onion_service_tor_identifier: onion-service-tor
 onion_service_tor_base_path: "/{{ onion_service_tor_identifier }}"
-onion_service_tor_cache_path: "{{ onion_service_tor_base_path }}/cache"
+onion_service_tor_config_path: "{{ onion_service_tor_base_path }}/config"
 onion_service_tor_data_path: "{{ onion_service_tor_base_path }}/data"
-onion_service_tor_files_path: "{{ onion_service_tor_base_path }}/files"
 
 onion_service_tor_version: stable
 

@@ -28,14 +28,6 @@
     - env
     - labels
 
-- name: Ensure Onion Service with C Tor configuration file installed
-  ansible.builtin.copy:
-    content: "{{ onion_service_tor_configuration | to_nice_yaml(indent=2, width=999999) }}"
-    dest: "{{ onion_service_tor_data_path }}/config.yaml"
-    mode: "0640"
-    owner: "{{ onion_service_tor_uid }}"
-    group: "{{ onion_service_tor_gid }}"
-
 - name: Run if self-building of Onion Service with C Tor container image is not enabled
   when: "not onion_service_tor_container_image_self_build | bool"
   block:

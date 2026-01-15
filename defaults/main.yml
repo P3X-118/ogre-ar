@@ -187,79 +187,8 @@ onion_service_tor_systemd_wanted_services_list_default: []
 onion_service_tor_systemd_wanted_services_list_auto: []
 onion_service_tor_systemd_wanted_services_list_custom: []
 
-# Specify administrator's username
-onion_service_tor_config_auth_adminusername: admin
-
-# Control if OIDC authentication is enabled
-# See: https://filebrowserquantum.com/en/docs/configuration/authentication/oidc/
-onion_service_tor_config_auth_methods_oidc: false
-
-# Specify OIDC client ID
-onion_service_tor_config_auth_methods_oidc_clientid: ""
-
-# Specify OIDC client secret
-onion_service_tor_environment_variables_filebrowser_oidc_client_secret: ""
-
-# Specify OIDC provider URL
-# Example: https://sso.example.com/application/o/filebrowser/
-onion_service_tor_config_auth_methods_oidc_issuerurl: ""
-
-# Specify OIDC requested scopes
-onion_service_tor_config_auth_methods_oidc_scopes: "email openid profile groups"
-
-# Specify OIDC user field
-onion_service_tor_config_auth_methods_oidc_useridentifier: "preferred_username"
-
-# Control if OIDC TLS verification is disabled
-onion_service_tor_config_auth_methods_oidc_disableverifytls: false
-
-# Control if OIDC users are automatically created on the first login
-onion_service_tor_config_auth_methods_oidc_createuser: true
-
-# Control if Office integration is enabled
-# See: https://filebrowserquantum.com/en/docs/integrations/office/configuration/
-onion_service_tor_config_integrations_office: false
-
-# Specify integrated Office URL
-onion_service_tor_config_integrations_office_url: ""
-
-# Specify integrated Office secret
-onion_service_tor_config_integrations_office_secret: ""
-
-# Additional configurations.
-onion_service_tor_config_additional_configurations: ""
-
-# Default Onion Service with C Tor configuration template which covers the generic use case.
-# You can customize it by controlling the various variables inside it.
-#
-# For a more advanced customization, you can extend the default (see `onion_service_tor_configuration_yaml`)
-# or completely replace this variable with your own template.
-onion_service_tor_configuration_yaml: "{{ lookup('template', 'templates/config.yaml.j2') }}"
-
-onion_service_tor_configuration_extension_yaml: |
-  # Your custom YAML configuration for Onion Service with C Tor goes here.
-  # This configuration extends the default starting configuration (`onion_service_tor_configuration_yaml`).
-  #
-  # You can override individual variables from the default configuration, or introduce new ones.
-  #
-  # If you need something more special, you can take full control by
-  # completely redefining `onion_service_tor_configuration_yaml`.
-
-onion_service_tor_configuration_extension: "{{ onion_service_tor_configuration_extension_yaml | from_yaml if onion_service_tor_configuration_extension_yaml | from_yaml is mapping else {} }}"
-
-# Holds the final Onion Service with C Tor configuration (a combination of the default and its extension).
-# You most likely don't need to touch this variable. Instead, see `onion_service_tor_configuration_yaml`.
-onion_service_tor_configuration: "{{ onion_service_tor_configuration_yaml | from_yaml | combine(onion_service_tor_configuration_extension, recursive=True) }}"
-
 # Specify the timezone
 onion_service_tor_environment_variables_tz: UTC
-
-# Control if password authentication is enabled with the environment variable
-onion_service_tor_environment_variables_filebrowser_admin_password_enabled: true
-
-# Specify the administrator's password
-# See: https://filebrowserquantum.com/en/docs/configuration/authentication/password/#set-admin-password
-onion_service_tor_environment_variables_filebrowser_admin_password: ""
 
 # Additional environment variables.
 onion_service_tor_environment_variables_additional_variables: ""

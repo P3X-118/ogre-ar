@@ -4,7 +4,7 @@ galaxy_info:
   company: progressiv
   role_name: onion_service_tor
   namespace: progressiv
-  description: FileBrowser Quantum
+  description: Onion Service with C Tor
   platforms:
     - name: Debian
       versions:

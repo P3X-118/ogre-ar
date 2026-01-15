@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-- name: Fail if required FileBrowser Quantum settings not defined
+- name: Fail if required Onion Service with C Tor settings not defined
   ansible.builtin.fail:
     msg: >-
       You need to define a required configuration setting (`{{ item }}`).
@@ -39,7 +39,7 @@
 - name: Run if Traefik is enabled
   when: onion_service_tor_container_labels_traefik_enabled | bool
   block:
-    - name: Fail if Traefik settings required for FileBrowser Quantum are not defined
+    - name: Fail if Traefik settings required for Onion Service with C Tor are not defined
       ansible.builtin.fail:
         msg: >-
           You need to define a required configuration setting (`{{ item }}`).

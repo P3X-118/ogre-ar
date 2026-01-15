@@ -7,7 +7,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 #}
 
 [Unit]
-Description=FileBrowser Quantum ({{ onion_service_tor_identifier }})
+Description=Onion Service with C Tor ({{ onion_service_tor_identifier }})
 {% for service in onion_service_tor_systemd_required_services_list %}
 Requires={{ service }}
 After={{ service }}

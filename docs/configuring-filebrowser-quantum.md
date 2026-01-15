@@ -16,17 +16,17 @@ SPDX-FileCopyrightText: 2024-2026 Suguru Hirahara
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-# Setting up FileBrowser Quantum
+# Setting up Onion Service with C Tor
 
-This is an [Ansible](https://www.ansible.com/) role which installs [FileBrowser Quantum](https://filebrowserquantum.com) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
+This is an [Ansible](https://www.ansible.com/) role which installs [Onion Service with C Tor](https://filebrowserquantum.com) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
-FileBrowser Quantum is a free self-hosted web-based file manager.
+Onion Service with C Tor is a free self-hosted web-based file manager.
 
-See the project's [documentation](https://filebrowserquantum.com/en/docs/) to learn what FileBrowser Quantum does and why it might be useful to you.
+See the project's [documentation](https://filebrowserquantum.com/en/docs/) to learn what Onion Service with C Tor does and why it might be useful to you.
 
 ## Adjusting the playbook configuration
 
-To enable FileBrowser Quantum with this role, add the following configuration to your `vars.yml` file.
+To enable Onion Service with C Tor with this role, add the following configuration to your `vars.yml` file.
 
 **Note**: the path should be something like `inventory/host_vars/mash.example.com/vars.yml` if you use the [MASH Ansible playbook](https://github.com/mother-of-all-self-hosting/mash-playbook).
 
@@ -48,7 +48,7 @@ onion_service_tor_enabled: true
 
 ### Set the hostname
 
-To enable FileBrowser Quantum you need to set the hostname as well. To do so, add the following configuration to your `vars.yml` file. Make sure to replace `example.com` with your own value.
+To enable Onion Service with C Tor you need to set the hostname as well. To do so, add the following configuration to your `vars.yml` file. Make sure to replace `example.com` with your own value.
 
 ```yaml
 onion_service_tor_hostname: "example.com"
@@ -68,7 +68,7 @@ Replace `YOUR_ADMIN_PASSWORD_HERE` with your own value.
 
 ### Configuring OIDC authentication (optional)
 
-You can enable OIDC authentication for FileBrowser Quantum by adding the following settings to your `vars.yml` file:
+You can enable OIDC authentication for Onion Service with C Tor by adding the following settings to your `vars.yml` file:
 
 ```yaml
 onion_service_tor_config_auth_methods_oidc: true
@@ -92,7 +92,7 @@ Refer to [this page](https://filebrowserquantum.com/en/docs/configuration/authen
 
 ### Configuring ONLYOFFICE Docs integration (optional)
 
-You also can configure [ONLYOFFICE Docs](https://helpcenter.onlyoffice.com/docs) to be integrated to FileBrowser Quantum for editing document files. To enable it, add the following settings to your `vars.yml` file:
+You also can configure [ONLYOFFICE Docs](https://helpcenter.onlyoffice.com/docs) to be integrated to Onion Service with C Tor for editing document files. To enable it, add the following settings to your `vars.yml` file:
 
 ```yaml
 onion_service_tor_config_integrations_office: true
@@ -114,7 +114,7 @@ Take a look at:
 
 - [`defaults/main.yml`](../defaults/main.yml) for some variables that you can customize via your `vars.yml` file. You can override settings (even those that don't have dedicated playbook variables) using the `onion_service_tor_config_additional_configurations` and `onion_service_tor_environment_variables_additional_variables` variables
 
-See the [documentation](https://filebrowserquantum.com/en/docs/configuration/configuration-overview/) for a complete list of FileBrowser Quantum's config options that you could put in `onion_service_tor_config_additional_configurations`.
+See the [documentation](https://filebrowserquantum.com/en/docs/configuration/configuration-overview/) for a complete list of Onion Service with C Tor's config options that you could put in `onion_service_tor_config_additional_configurations`.
 
 ## Installing
 
@@ -128,7 +128,7 @@ If you use the MASH playbook, the shortcut commands with the [`just` program](ht
 
 ## Usage
 
-After running the command for installation, FileBrowser Quantum becomes available at the specified hostname like `https://example.com`.
+After running the command for installation, Onion Service with C Tor becomes available at the specified hostname like `https://example.com`.
 
 To get started, open the URL with a web browser, and log in to the instance with the administrator account.
 

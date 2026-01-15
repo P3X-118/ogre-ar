@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-- name: Perform FileBrowser Quantum installation tasks
+- name: Perform Onion Service with C Tor installation tasks
   when: onion_service_tor_enabled | bool
   tags:
     - setup-all
@@ -12,16 +12,16 @@
     - install-all
     - install-onion-service-tor
   block:
-    - name: Validate FileBrowser Quantum configuration
+    - name: Validate Onion Service with C Tor configuration
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_config.yml"
-    - name: Install FileBrowser Quantum
+    - name: Install Onion Service with C Tor
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/install.yml"
 
-- name: Perform FileBrowser Quantum uninstallation tasks
+- name: Perform Onion Service with C Tor uninstallation tasks
   when: not onion_service_tor_enabled | bool
   tags:
     - setup-all
     - setup-onion-service-tor
   block:
-    - name: Uninstall FileBrowser Quantum
+    - name: Uninstall Onion Service with C Tor
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall.yml"

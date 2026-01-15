@@ -8,7 +8,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-# Project source code URL: https://github.com/gtsteffaniak/filebrowser
+# Project source code URL: https://gitlab.torproject.org/tpo/onion-services/onimages
 
 onion_service_tor_enabled: true
 
@@ -18,7 +18,7 @@ onion_service_tor_cache_path: "{{ onion_service_tor_base_path }}/cache"
 onion_service_tor_data_path: "{{ onion_service_tor_base_path }}/data"
 onion_service_tor_files_path: "{{ onion_service_tor_base_path }}/files"
 
-onion_service_tor_version: 1.1.1
+onion_service_tor_version: stable
 
 onion_service_tor_uid: ""
 onion_service_tor_gid: ""
@@ -36,18 +36,19 @@ onion_service_tor_hostname: ""
 # technical limitations.
 onion_service_tor_path_prefix: /
 
-onion_service_tor_container_image: "{{ onion_service_tor_container_image_registry_prefix }}gtsteffaniak/filebrowser:{{ onion_service_tor_container_image_tag }}"
-onion_service_tor_container_image_tag: "{{ onion_service_tor_version }}-stable"
+onion_service_tor_container_image: "{{ onion_service_tor_container_image_registry_prefix }}tor:{{ onion_service_tor_container_image_tag }}"
+onion_service_tor_container_image_tag: "{{ onion_service_tor_version }}"
 onion_service_tor_container_image_registry_prefix: "{{ onion_service_tor_container_image_registry_prefix_upstream }}"
 onion_service_tor_container_image_registry_prefix_upstream: "{{ onion_service_tor_container_image_registry_prefix_upstream_default }}"
-onion_service_tor_container_image_registry_prefix_upstream_default: ghcr.io/
+onion_service_tor_container_image_registry_prefix_upstream_default: containers.torproject.org/tpo/onion-services/onimages/
 onion_service_tor_container_image_force_pull: "{{ onion_service_tor_container_image.endswith(':latest') }}"
 
 onion_service_tor_container_image_self_build: false
-onion_service_tor_container_image_self_build_name: "gtsteffaniak/filebrowser:{{ onion_service_tor_container_image_self_build_repo_version }}"
-onion_service_tor_container_image_self_build_repo: "https://github.com/gtsteffaniak/filebrowser.git"
+onion_service_tor_container_image_self_build_name: "tor/debian:{{ onion_service_tor_container_image_self_build_repo_version }}"
+onion_service_tor_container_image_self_build_repo: "https://gitlab.torproject.org/tpo/onion-services/onimages.git"
 onion_service_tor_container_image_self_build_repo_version: "{{ onion_service_tor_version if onion_service_tor_version != 'latest' else 'main' }}"
 onion_service_tor_container_image_self_build_src_files_path: "{{ onion_service_tor_base_path }}/docker-src"
+onion_service_tor_container_image_self_build_dockerfile: onimages/tor/debian
 
 # Controls whether the container exposes its HTTP port (tcp/80 in the container).
 #

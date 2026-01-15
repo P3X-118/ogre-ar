@@ -29,7 +29,6 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       --log-driver=none \
       --user={{ onion_service_tor_uid }}:{{ onion_service_tor_gid }} \
       --cap-drop=ALL \
-      --read-only \
       --network={{ onion_service_tor_container_network }} \
       {% if onion_service_tor_container_http_host_bind_port %}
       -p {{ onion_service_tor_container_http_host_bind_port }}:{{ onion_service_tor_container_http_port }} \
@@ -41,7 +40,6 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       {% for volume in onion_service_tor_container_additional_volumes %}
       --mount type={{ volume.type | default('bind' if '/' in volume.src else 'volume') }},src={{ volume.src }},dst={{ volume.dst }}{{ (',' + volume.options) if volume.options else '' }} \
       {% endfor %}
-      --tmpfs=/.cache:rw,noexec,nosuid,size=128m \
       {% for arg in onion_service_tor_container_extra_arguments %}
       {{ arg }} \
       {% endfor %}

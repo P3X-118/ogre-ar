@@ -19,8 +19,8 @@ onion_service_tor_data_path: "{{ onion_service_tor_base_path }}/data"
 
 onion_service_tor_version: stable
 
-onion_service_tor_uid: ""
-onion_service_tor_gid: ""
+onion_service_tor_uid: "0"
+onion_service_tor_gid: "0"
 
 # The scheme used for serving Onion Service with C Tor.
 onion_service_tor_scheme: https

@@ -14,17 +14,6 @@ traefik.docker.network={{ onion_service_tor_container_labels_traefik_docker_netw
 
 {% set middlewares = [] %}
 
-{% if onion_service_tor_container_labels_traefik_path_prefix != '/' %}
-traefik.http.middlewares.{{ onion_service_tor_identifier }}-slashless-redirect.redirectregex.regex=^({{ onion_service_tor_container_labels_traefik_path_prefix | quote }})$
-traefik.http.middlewares.{{ onion_service_tor_identifier }}-slashless-redirect.redirectregex.replacement=${1}/
-{% set middlewares = middlewares + [onion_service_tor_identifier + '-slashless-redirect'] %}
-{% endif %}
-
-{% if onion_service_tor_container_labels_traefik_path_prefix != '/' %}
-traefik.http.middlewares.{{ onion_service_tor_identifier }}-strip-prefix.stripprefix.prefixes={{ onion_service_tor_container_labels_traefik_path_prefix }}
-{% set middlewares = middlewares + [onion_service_tor_identifier + '-strip-prefix'] %}
-{% endif %}
-
 {% if onion_service_tor_container_labels_traefik_additional_request_headers.keys() | length > 0 %}
 {% for name, value in onion_service_tor_container_labels_traefik_additional_request_headers.items() %}
 traefik.http.middlewares.{{ onion_service_tor_identifier }}-add-request-headers.headers.customrequestheaders.{{ name }}={{ value }}

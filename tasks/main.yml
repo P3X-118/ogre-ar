@@ -17,6 +17,14 @@
     - name: Install Onion Service with C Tor
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/install.yml"
 
+- name: Perform tasks to print hostname of Onion Service with C Tor
+  when: onion_service_tor_enabled | bool
+  tags:
+    - print-hostname-onion-service-tor
+  block:
+    - name: Print hostname of Onion Service with C Tor
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/print_hostname.yml"
+
 - name: Perform Onion Service with C Tor uninstallation tasks
   when: not onion_service_tor_enabled | bool
   tags:

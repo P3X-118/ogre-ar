@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2023 Julian-Samuel Gebühr
+# SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2025, 2026 Suguru Hirahara
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+# The command for outputting hostnames: ansible-playbook -i inventory/hosts setup.yml --tags=print-hostname-onion-service-tor
+
+- name: Read a hostname for each Onion Service with C Tor
+  ansible.builtin.command: cat "{{ onion_service_tor_data_path }}/{{ item.dir }}/hostname"
+  register: hostname_cat
+  failed_when: false
+  changed_when: false
+  loop: "{{ onion_service_tor_services_list }}"
+
+- name: Initialize a hostname list of Onion Service with C Tor
+  ansible.builtin.set_fact:
+    hostnames_list: []
+
+- name: Append each hostname with directory for Onion Service with C Tor
+  ansible.builtin.set_fact:
+    hostnames_list: >-
+      {{ (hostnames_list | default([])) + [ "{}: {}".format(item.item.dir | string, (item.stdout | default('') | string | trim)) ] }}
+  loop: "{{ hostname_cat.results }}"
+
+- name: Display the list of the hostnames of Onion Service with C Tor
+  ansible.builtin.set_fact:
+    devture_playbook_runtime_messages_list: |
+      {{
+        devture_playbook_runtime_messages_list | default([])
+        +
+        [
+          hostnames_list
+        ]
+      }}

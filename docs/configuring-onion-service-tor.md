@@ -97,6 +97,14 @@ If you use the MASH playbook, the shortcut commands with the [`just` program](ht
 
 After running the command for installation, Onion Service with C Tor becomes available.
 
+### Outputting Onion Service hostname
+
+The Onion Service's hostname is written on the file named `hostname` inside a directory in `onion_service_tor_data_path`. You can output the hostname by running the playbook as below:
+
+```sh
+ansible-playbook -i inventory/hosts setup.yml --tags=print-hostname-onion-service-tor
+```
+
 ## Troubleshooting
 
 ### Check the service's logs

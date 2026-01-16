@@ -7,7 +7,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Onion Service with C Tor Ansible role
 
-This is an [Ansible](https://www.ansible.com/) role which installs [Onion Service with C Tor](https://filebrowserquantum.com) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
+This is an [Ansible](https://www.ansible.com/) role which installs [Onion Service with C Tor](https://community.torproject.org/onion-services/) with [Onimages](https://gitlab.torproject.org/tpo/onion-services/onimages) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
 This role *implicitly* depends on:
 

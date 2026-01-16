@@ -18,11 +18,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Setting up Onion Service with C Tor
 
-This is an [Ansible](https://www.ansible.com/) role which installs [Onion Service with C Tor](https://filebrowserquantum.com) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
+This is an [Ansible](https://www.ansible.com/) role which installs [Onion Service with C Tor](https://community.torproject.org/onion-services/) with [Onimages](https://gitlab.torproject.org/tpo/onion-services/onimages) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
-Onion Service with C Tor is a free self-hosted web-based file manager.
+Onion Service is a service that can only be accessed over Tor.
 
-See the project's [documentation](https://filebrowserquantum.com/en/docs/) to learn what Onion Service with C Tor does and why it might be useful to you.
+See the project's [documentation](https://community.torproject.org/onion-services/overview/) to learn what Onion Service with C Tor does and why it might be useful to you.
+
+>[!NOTE]
+> Please make sure that this role is configured to set up Onion Service with [C Tor](https://gitlab.torproject.org/tpo/core/tor), not [Arti](https://gitlab.torproject.org/tpo/core/arti).
 
 ## Adjusting the playbook configuration
 
@@ -96,6 +99,8 @@ If you use the MASH playbook, the shortcut commands with the [`just` program](ht
 ## Usage
 
 After running the command for installation, Onion Service with C Tor becomes available.
+
+Refer to [this page](https://community.torproject.org/onion-services/advanced/) for advanced usage of Onion Service including [vanity addresses](https://community.torproject.org/onion-services/advanced/vanity-addresses/).
 
 ### Outputting Onion Service hostname
 

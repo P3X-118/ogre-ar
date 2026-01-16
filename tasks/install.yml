@@ -27,6 +27,16 @@
     - env
     - labels
 
+- name: Ensure Onion Service with C Tor torrc installed
+  ansible.builtin.template:
+    src: "{{ role_path }}/templates/{{ item }}.j2"
+    dest: "{{ onion_service_tor_config_path }}/{{ item }}"
+    mode: "0640"
+    owner: "{{ onion_service_tor_uid }}"
+    group: "{{ onion_service_tor_gid }}"
+  with_items:
+    - torrc
+
 - name: Run if self-building of Onion Service with C Tor container image is not enabled
   when: "not onion_service_tor_container_image_self_build | bool"
   block:

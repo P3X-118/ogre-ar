@@ -1,0 +1,42 @@
+{#
+SPDX-FileCopyrightText: 2025 The Tor Project, Inc.
+SPDX-FileCopyrightText: 2026 Suguru Hirahara
+
+SPDX-License-Identifier: GPL-3.0-or-later
+#}
+
+#
+# Containerized Tor daemon configuration with an Onion Service.
+#
+# This is a sample Tor configuration for a containerized service to be used
+# along with Onionprobe to access a Grafana Dashboard via an Onion Service and
+# to optionally route Onionprobe's traffic via a persistent daemon.
+#
+# Copyright (C) 2025 The Tor Project, Inc.
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published
+# by the Free Software Foundation, either version 3 of the License,
+# or any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+{% if onion_service_tor_torrc_custom == '' %}
+# Ensure Tor does not fork into the background, otherwise the container service
+# will finish
+RunAsDaemon 0
+
+{% for service in onion_service_tor_services_list %}
+HiddenServiceDir {{ onion_service_tor_services_list_base_path }}{{ service.dir }}
+HiddenServicePort {{ service.port }} {{ service.service }}
+{% endfor %}
+
+{% else %}
+{{ onion_service_tor_torrc_custom }}
+{% endif %}

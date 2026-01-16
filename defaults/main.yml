@@ -174,8 +174,22 @@ onion_service_tor_systemd_wanted_services_list_default: []
 onion_service_tor_systemd_wanted_services_list_auto: []
 onion_service_tor_systemd_wanted_services_list_custom: []
 
+# Specify torrc content to completely redefine it
+onion_service_tor_torrc_custom: ""
+
+# A list of Onion Services to run in the container.
+# This list gets populated dynamically at runtime. You can provide a different default value,
+# if you wish to run your own Onion Services in the container.
+# Contains definition objects like this: `{"dir": "/path", "port": "{{ onion_service_tor_container_http_port }}", "service": "localhost:8080"}.
+# See: https://community.torproject.org/onion-services/setup/
+onion_service_tor_services_list: []
+
+onion_service_tor_services_list_base_path: /var/lib/tor/
+
 # Specify the timezone
 onion_service_tor_environment_variables_tz: UTC
+
+onion_service_tor_environment_variables_torrc: /etc/tor/torrc
 
 # Additional environment variables.
 onion_service_tor_environment_variables_additional_variables: ""

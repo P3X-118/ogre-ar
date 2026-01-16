@@ -46,6 +46,35 @@ onion_service_tor_enabled: true
 ########################################################################
 ```
 
+### Configure `torrc`
+
+To run Onion Service with C Tor, it is necessary to adjust the configuration file of Tor (`torrc`) by adding the following configuration to your `vars.yml` file, so that incoming traffic is transferred to services:
+
+```yaml
+onion_service_tor_services_list:
+  - dir: YOUR_SERVICE_DIRECTORY_HERE
+    port: VIRTUAL_PORT_NUMBER_HERE
+    service: YOUR_SERVICE_NAME_HERE:YOUR_SERVICE_PORT_HERE
+```
+
+Make sure to replace each placeholder with actual values.
+
+You can set any string to `YOUR_SERVICE_DIRECTORY_HERE`. Please note that the string will be the name of a directory inside the one specified to `onion_service_tor_services_list_base_path` (the default `/var/lib/tor/` directory inside the container). After running the installation command, the directory will contain the Onion Service key and `hostname` file. As the directory is bind-mounted, these files are maintained on the host machine.
+
+For example, you can run an Onion Service with the virtual port 80 for `httpd:80` on the same network as C Tor by adding the following configuration to your `vars.yml` file. Running multiple services is possible as long as they are on the same network:
+
+```yaml
+onion_service_tor_services_list:
+  - dir: server
+    port: 80
+    service: httpd:80
+  - dir: …
+    port: 80
+    service: …
+```
+
+Alternatively, you can completely redefine `torrc` by using `onion_service_tor_torrc_custom`.
+
 ### Extending the configuration
 
 There are some additional things you may wish to configure about the component.

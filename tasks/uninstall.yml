@@ -63,6 +63,7 @@
       community.docker.docker_network:
         name: "{{ onion_service_tor_container_network }}"
         state: absent
+      register: onion_service_tor_network_deletion_result
 
     - name: Ensure Onion Service with C Tor container network does not exist via ansible.builtin.command
       when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -70,8 +71,8 @@
         cmd: >-
           {{ devture_systemd_docker_base_host_command_docker }} network rm
           {{ onion_service_tor_container_network }}
-      register: network_deletion_result
-      changed_when: onion_service_tor_container_network in network_deletion_result.stdout
+      register: onion_service_tor_network_deletion_result
+      changed_when: onion_service_tor_container_network in onion_service_tor_network_deletion_result.stdout
 
 - name: Check existence of Onion Service with C Tor local config path
   ansible.builtin.stat:

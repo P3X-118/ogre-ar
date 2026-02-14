@@ -26,6 +26,7 @@
   with_items:
     - env
     - labels
+  register: onion_service_tor_support_files_result
 
 - name: Ensure Onion Service with C Tor torrc installed
   ansible.builtin.template:
@@ -36,6 +37,7 @@
     group: "{{ onion_service_tor_gid }}"
   with_items:
     - torrc
+  register: onion_service_tor_torrc_result
 
 - name: Run if self-building of Onion Service with C Tor container image is not enabled
   when: "not onion_service_tor_container_image_self_build | bool"
@@ -47,20 +49,20 @@
         source: "{{ 'pull' if ansible_version.major > 2 or ansible_version.minor > 7 else omit }}"
         force_source: "{{ onion_service_tor_container_image_force_pull if ansible_version.major > 2 or ansible_version.minor >= 8 else omit }}"
         force: "{{ omit if ansible_version.major > 2 or ansible_version.minor >= 8 else onion_service_tor_container_image_force_pull }}"
-      register: result
+      register: onion_service_tor_container_image_pull_result
       retries: "{{ devture_playbook_help_container_retries_count }}"
       delay: "{{ devture_playbook_help_container_retries_delay }}"
-      until: result is not failed
+      until: onion_service_tor_container_image_pull_result is not failed
 
     - name: Ensure Onion Service with C Tor container image is pulled via ansible.builtin.command
       when: devture_systemd_docker_base_container_image_pull_method == 'command'
       ansible.builtin.command:
         cmd: "{{ devture_systemd_docker_base_host_command_docker }} pull {{ onion_service_tor_container_image }}"
-      register: result
+      register: onion_service_tor_container_image_pull_result
       retries: "{{ devture_playbook_help_container_retries_count }}"
       delay: "{{ devture_playbook_help_container_retries_delay }}"
-      until: result is not failed
-      changed_when: "'Downloaded newer image' in result.stdout"
+      until: onion_service_tor_container_image_pull_result is not failed
+      changed_when: "'Downloaded newer image' in onion_service_tor_container_image_pull_result.stdout"
 
 - name: Run if self-building of Onion Service with C Tor container image is enabled
   when: "onion_service_tor_container_image_self_build | bool"
@@ -84,6 +86,7 @@
           path: "{{ onion_service_tor_container_image_self_build_dockerfile }}"
           pull: true
           args:
+      register: onion_service_tor_container_image_build_result
 
 - name: Ensure Onion Service with C Tor container network is created via community.docker.docker_network
   when: devture_systemd_docker_base_container_network_creation_method == 'ansible-module'
@@ -111,3 +114,15 @@
     src: "{{ role_path }}/templates/systemd/onion-service-tor.service.j2"
     dest: "{{ devture_systemd_docker_base_systemd_path }}/{{ onion_service_tor_identifier }}.service"
     mode: "0644"
+  register: onion_service_tor_systemd_service_result
+
+- name: Determine whether Onion Service with C Tor needs a restart
+  ansible.builtin.set_fact:
+    onion_service_tor_restart_necessary: >-
+      {{
+        onion_service_tor_support_files_result.changed | default(false)
+        or onion_service_tor_systemd_service_result.changed | default(false)
+        or onion_service_tor_torrc_result.changed | default(false)
+        or onion_service_tor_container_image_pull_result.changed | default(false)
+        or onion_service_tor_container_image_build_result.changed | default(false)
+      }}
